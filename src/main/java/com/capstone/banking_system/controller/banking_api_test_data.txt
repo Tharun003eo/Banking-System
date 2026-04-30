@@ -1,0 +1,56 @@
+BASE URL:
+http://localhost:8080/api
+
+ACCOUNT APIs
+
+1. Create Account
+POST
+http://localhost:8080/api/accounts
+{
+  "userId": 1,
+  "type": "SAVINGS"
+}
+
+2. Get Account
+GET
+http://localhost:8080/api/accounts?accountNumber=abc-123
+
+3. Block Account
+PUT
+http://localhost:8080/api/accounts/block?accountNumber=abc-123
+
+4. Unblock Account
+PUT
+http://localhost:8080/api/accounts/unblock?accountNumber=abc-123
+
+TRANSACTION APIs
+
+5. Deposit
+POST
+http://localhost:8080/api/transactions/deposit
+{
+  "accountNumber": "abc-123",
+  "amount": 5000
+}
+
+6. Withdraw
+POST
+http://localhost:8080/api/transactions/withdraw
+{
+  "accountNumber": "abc-123",
+  "amount": 2000
+}
+
+7. Transfer
+POST
+http://localhost:8080/api/transactions/transfer
+{
+  "fromAccount": "abc-123",
+  "toAccount": "xyz-456",
+  "amount": 1000
+}
+
+8. Get Statement
+GET
+http://localhost:8080/api/transactions/statement?accountNumber=abc-123
+
